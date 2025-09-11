@@ -101,10 +101,9 @@ def compare_processing_results():
     print("🔧 Testing Improved PDF Parser")
     print("=" * 60)
 
-    # Configure behavior here
     parser = ImprovedAcademicPDFParser(
-        keep_abstract_in_full_text=True,   # keep abstract in full_text
-        add_abstract_as_section=True       # and also emit an Abstract section
+        keep_abstract_in_full_text=True,
+        add_abstract_as_section=True
     )
 
     pdf_files = sorted(RAW_PDFS_DIR.glob("*.pdf"))
@@ -188,10 +187,9 @@ def main():
     compare_with_original()
 
     print(f"\n🚀 Next Steps:")
-    print(f"   1) Inspect files in {PROCESSED_DIR}")
-    print(f"   2) Spot-check title/authors on page 1")
-    print(f"   3) Tune min_heading_conf/anchor_weight if over/under-detecting headings")
-
+    print(f"   • Inspect files in {PROCESSED_DIR}")
+    print(f"   • Spot-check the first page: title lines should be contiguous, authors non-zero")
+    print(f"   • If a venue uses unusual layouts, tweak header_cut (top 30%) in _column_order")
 
 if __name__ == "__main__":
     main()
